@@ -58,7 +58,6 @@
       position: relative;
     }
 
-    /* High-Graphics Animated Background */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -86,7 +85,6 @@
       100% { transform: scale(1.08) rotate(2deg); opacity: 1; }
     }
 
-    /* Main Container */
     .app-shell {
       width: 100%;
       max-width: 1120px;
@@ -120,7 +118,6 @@
       100% { background-position: 300% 50%; }
     }
 
-    /* ==================== 1. WELCOME SCREEN ==================== */
     .welcome-card {
       max-width: 680px;
       margin: 0 auto;
@@ -262,7 +259,6 @@
       box-shadow: 0 18px 38px -6px rgba(6, 182, 212, 0.55);
     }
 
-    /* ==================== 2. EXAM HALL WORKSPACE ==================== */
     .exam-workspace {
       display: none;
       grid-template-columns: 1fr 310px;
@@ -449,7 +445,6 @@
       transition: all 0.2s;
     }
 
-    /* Instant Right / Wrong Highlight Styles */
     .opt-card.correct-ans {
       background: var(--success-bg) !important;
       border-color: var(--success) !important;
@@ -529,7 +524,6 @@
       background: linear-gradient(135deg, #34d399, #10b981);
     }
 
-    /* Sidebar OMR Navigator */
     .omr-sidebar {
       padding: 22px;
       display: flex;
@@ -625,7 +619,6 @@
       background: var(--warning);
     }
 
-    /* ==================== 3. RESULT ANALYTICS SCREEN ==================== */
     .result-container {
       display: none;
       max-width: 920px;
@@ -780,7 +773,6 @@
       color: var(--text-muted);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -849,13 +841,12 @@
 
   <div class="app-shell">
 
-    <!-- 1. START SCREEN -->
     <div id="user-info-view" class="glass-panel welcome-card">
       <div class="pill-badge">
         <i class="fa-solid fa-sparkles"></i> DU B-UNIT ADMISSION PREP
       </div>
       <h1 class="hero-title">44th Model Test</h1>
-      <p class="hero-desc">General Knowledge </p>
+      <p class="hero-desc">General Knowledge</p>
 
       <div class="exam-specs">
         <div class="spec-box">
@@ -885,10 +876,8 @@
       </button>
     </div>
 
-    <!-- 2. EXAM HALL WORKSPACE -->
     <div id="quiz-view" class="exam-workspace">
       
-      <!-- Left: Question Area -->
       <div class="glass-panel exam-main-card">
         <div>
           <div class="exam-header">
@@ -903,9 +892,8 @@
             </div>
           </div>
 
-          <!-- Subject Quick Jump Tabs -->
           <div class="subject-tabs">
-            <button class="sub-tab" id="tab-gk" onclick="jumpToSection(50)">GK (1-300)</button>
+            <button class="sub-tab active" id="tab-gk" onclick="jumpToSection(0)">GK (1-300)</button>
           </div>
 
           <div class="q-meta-row">
@@ -937,7 +925,6 @@
         </div>
       </div>
 
-      <!-- Right: Live OMR Sheet Navigator -->
       <div class="glass-panel omr-sidebar">
         <div class="omr-title">
           <span><i class="fa-solid fa-table-cells" style="color: var(--primary-light); margin-right: 6px;"></i> Question Navigator</span>
@@ -956,7 +943,6 @@
 
     </div>
 
-    <!-- 3. RESULT ANALYTICS VIEW -->
     <div id="result-view" class="glass-panel result-container">
       <div class="result-hero">
         <div class="pill-badge" id="performance-badge">
@@ -991,7 +977,7 @@
         </div>
         <div class="metric-card">
           <div class="metric-val" style="color: var(--danger);" id="wrong-count">0</div>
-          <div class="metric-lbl">  Wrong (-0.25)</div>
+          <div class="metric-lbl">Wrong (-0.25)</div>
         </div>
         <div class="metric-card">
           <div class="metric-val" style="color: var(--warning);" id="skipped-count">0</div>
@@ -1017,7 +1003,6 @@
 
   </div>
 
-  <!-- Confirmation Modal -->
   <div class="modal-backdrop" id="submit-modal">
     <div class="modal-box">
       <i class="fa-solid fa-circle-question" style="font-size: 46px; color: var(--cyan); margin-bottom: 14px;"></i>
@@ -1031,7 +1016,6 @@
   </div>
 
   <script>
-    // ==================== PARTICLE GRAPHICS ENGINE ====================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -1091,7 +1075,6 @@
     }
     animateParticles();
 
-    // ==================== FIREBASE & EXAM DATA ====================
     const firebaseConfig = {
       apiKey: "AIzaSyCTgSqtcDRtvfbIECDFEv_2jAEgModArXc",
       authDomain: "gk-exam-2.firebaseapp.com",
@@ -1133,47 +1116,47 @@
 {question:"26. ভারত-বাংলাদেশ স্বাক্ষরিত গঙ্গা নদীর পানি বণ্টন চুক্তির মেয়াদ শেষ হবে কবে?",options:["১ জানুয়ারি ২০২৭","১২ ডিসেম্বর ২০২৬","৩১ ডিসেম্বর ২০২৬","৩০ জুন ২০২৭"],correct:1},
 {question:"27. অস্ট্রেলিয়ার সিডনির ক্যামডেন কাউন্সিলের প্রথম বাংলাদেশি বংশোদ্ভূত নারী ডেপুটি মেয়র নির্বাচিত হন কে?",options:["রুনা খান","শাকিল সৈয়দ","এলিজা রহমান","সারা হোসেন"],correct:2},
 {question:"28. ৩১ ডিসেম্বর ২০২৬ কোন দেশ আনুষ্ঠানিকভাবে UNESCO ত্যাগ করবে?",options:["ইসরায়েল","যুক্তরাষ্ট্র ও নিকারাগুয়া","নিকারাগুয়া","যুক্তরাষ্ট্র"],correct:1},
-{question:" 29. ২০২৭ সালে ১৯তম BRICS শীর্ষ সম্মেলন কোথায় অনুষ্ঠিত হবে?",options:["ইরান","রাশিয়া","চীন","মিসর"],correct:2},
-{question:" 30. ২১তম G20 শীর্ষ সম্মেলন কবে অনুষ্ঠিত হবে?",options:["১৪-১৫ অক্টোবর ২০২৬","১০-১১ ডিসেম্বর ২০২৬","১৪-১৫ নভেম্বর ২০২৬","১৪-১৫ ডিসেম্বর ২০২৬"],correct:3},
+{question:"29. ২০২৭ সালে ১৯তম BRICS শীর্ষ সম্মেলন কোথায় অনুষ্ঠিত হবে?",options:["ইরান","রাশিয়া","চীন","মিসর"],correct:2},
+{question:"30. ২১তম G20 শীর্ষ সম্মেলন কবে অনুষ্ঠিত হবে?",options:["১৪-১৫ অক্টোবর ২০২৬","১০-১১ ডিসেম্বর ২০২৬","১৪-১৫ নভেম্বর ২০২৬","১৪-১৫ ডিসেম্বর ২০২৬"],correct:3},
 {question:"31. ২১তম G20 শীর্ষ সম্মেলন কোথায় অনুষ্ঠিত হবে?",options:["মিয়ামি, যুক্তরাষ্ট্র","সিউল, দক্ষিণ কোরিয়া","লন্ডন, যুক্তরাজ্য","টরন্টো, কানাডা"],correct:0},
 {question:"32. ২০২৬ সালের বৈশ্বিক লিঙ্গভিত্তিক বৈষম্য প্রতিবেদনে শীর্ষ দেশ কোনটি?",options:["নরওয়ে","আইসল্যান্ড","সুইডেন","ফিনল্যান্ড"],correct:1},
-{question:" 33. ২০২৬ সালের বৈশ্বিক লিঙ্গভিত্তিক বৈষম্য প্রতিবেদনে বাংলাদেশের অবস্থান কততম?",options:["৭২তম","৭৫তম","৭৪তম","৮১তম"],correct:2},
+{question:"33. ২০২৬ সালের বৈশ্বিক লিঙ্গভিত্তিক বৈষম্য প্রতিবেদনে বাংলাদেশের অবস্থান কততম?",options:["৭২তম","৭৫তম","৭৪তম","৮১তম"],correct:2},
 {question:"34. বিশ্বের সর্বোচ্চ খেলাপি ঋণের দেশ কোনটি?",options:["কিউবা","সুদান","পাকিস্তান","বাংলাদেশ"],correct:3},
 {question:"35. লয়েড'স লিস্টের ২০২৬ সালের কন্টেইনার হ্যান্ডলিংয়ের তালিকায় শীর্ষ বন্দর কোনটি?",options:["সাংহাই বন্দর","সিঙ্গাপুর বন্দর","বুসান বন্দর","জওহরলাল নেহরু বন্দর"],correct:0},
-{question:" 36. ১৭ আগস্ট ২০২৬ মার্কিন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প কোন হ্রদের নাম পরিবর্তন করে ‘লেক আমেরিকা’ নামকরণ করেন?",options:["লেক সুপিরিয়র","লেক অন্টারিও","লেক হুরন","লেক মিশিগান"],correct:1},
+{question:"36. ১৭ আগস্ট ২০২৬ মার্কিন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প কোন হ্রদের নাম পরিবর্তন করে ‘লেক আমেরিকা’ নামকরণ করেন?",options:["লেক সুপিরিয়র","লেক অন্টারিও","লেক হুরন","লেক মিশিগান"],correct:1},
 {question:"37. বিশ্ব অর্থনীতি থেকে ইরানকে বিচ্ছিন্ন করার লক্ষ্যে যুক্তরাষ্ট্র কোন নতুন অর্থনৈতিক নিষেধাজ্ঞা ঘোষণা করে?",options:["Operation Economic Shield","Operation Blackout","Operation Economic Outcast","Operation Death Valley"],correct:2},
-{question:" 38. OIC-এর নতুন মহাসচিব কে?",options:["হুসাইন ইব্রাহিম তা-হা","হাকান ফিদান","সাবির কর","ইসমাইল উলদ শেখ আহমেদ"],correct:3},
+{question:"38. OIC-এর নতুন মহাসচিব কে?",options:["হুসাইন ইব্রাহিম তা-হা","হাকান ফিদান","সাবির কর","ইসমাইল উলদ শেখ আহমেদ"],correct:3},
 {question:"39. খাদ্য ও কৃষি সংস্থার (FAO) বর্তমান সদস্য কত?",options:["১৯৪","১৯১","১৯২","১৯৩"],correct:0},
 {question:"40. ICSID-এর বর্তমান সদস্য কত?",options:["১৬০","১৫৯","১৬১","১৬২"],correct:1},
-{question:" 41. ১৬ আগস্ট ২০২৬ কোন দেশ ICSID-এর ১৬২তম সদস্যপদ লাভ করে?",options:["ইরান","ভেনিজুয়েলা","হন্ডুরাস","তাইওয়ান"],correct:2},
-{question:" 42. ১৬ সেপ্টেম্বর ২০২৬ কোন দেশকে ইউরোপীয় ইউনিয়নের (EU) পূর্ণ সহযোগী সদস্য করার প্রস্তাব দেওয়া হয়?",options:["ভারত","তুরস্ক","ইউক্রেন","কানাডা"],correct:3},
+{question:"41. ১৬ আগস্ট ২০২৬ কোন দেশ ICSID-এর ১৬২তম সদস্যপদ লাভ করে?",options:["ইরান","ভেনিজুয়েলা","হন্ডুরাস","তাইওয়ান"],correct:2},
+{question:"42. ১৬ সেপ্টেম্বর ২০২৬ কোন দেশকে ইউরোপীয় ইউনিয়নের (EU) পূর্ণ সহযোগী সদস্য করার প্রস্তাব দেওয়া হয়?",options:["ভারত","তুরস্ক","ইউক্রেন","কানাডা"],correct:3},
 {question:"43. ২৯ আগস্ট ২০২৬ গণভোটে কোন দেশ ইউরোপীয় ইউনিয়নে যোগদানের প্রস্তাব প্রত্যাখ্যান করে?",options:["আইসল্যান্ড","নরওয়ে","সুইজারল্যান্ড","ইউক্রেন"],correct:0},
-{question:" 44. ১৮তম BRICS শীর্ষ সম্মেলন কবে অনুষ্ঠিত হয়?",options:["২-৪ সেপ্টেম্বর ২০২৬","১২-১৩ সেপ্টেম্বর ২০২৬","৭-৮ সেপ্টেম্বর ২০২৬","২০-২১ সেপ্টেম্বর ২০২৬"],correct:1},
+{question:"44. ১৮তম BRICS শীর্ষ সম্মেলন কবে অনুষ্ঠিত হয়?",options:["২-৪ সেপ্টেম্বর ২০২৬","১২-১৩ সেপ্টেম্বর ২০২৬","৭-৮ সেপ্টেম্বর ২০২৬","২০-২১ সেপ্টেম্বর ২০২৬"],correct:1},
 {question:"45. ১৮তম BRICS শীর্ষ সম্মেলন কোথায় অনুষ্ঠিত হয়?",options:["নয়াদিল্লি","মস্কো","ছবিতে দেওয়া উত্তর অস্পষ্ট","বেইজিং"],correct:-1},
-{question:" 46. J-10C যুদ্ধবিমানের রপ্তানি সংস্করণের নাম কী?",options:["J-10CF","J-10CH","J-10CI","J-10CE"],correct:3},
-{question:" 47. যুক্তরাষ্ট্রের Star Wars উদ্যোগ কোন ক্ষেত্রের সঙ্গে সম্পর্কিত?",options:["মহাকাশভিত্তিক ক্ষেপণাস্ত্র প্রতিরক্ষা","সমুদ্র প্রতিরক্ষা","সাইবার নিরাপত্তা","পারমাণবিক বিদ্যুৎ উৎপাদন"],correct:0},
-{question:" 48. ৩১ আগস্ট ২০২৬ কোন দুটি দেশের মধ্যে Achilles Shield স্বাক্ষরিত হয়?",options:["যুক্তরাষ্ট্র ও ইউক্রেন","গ্রিস ও ইসরায়েল","সৌদি আরব ও পাকিস্তান","ভারত ও ফ্রান্স"],correct:1},
+{question:"46. J-10C যুদ্ধবিমানের রপ্তানি সংস্করণের নাম কী?",options:["J-10CF","J-10CH","J-10CI","J-10CE"],correct:3},
+{question:"47. যুক্তরাষ্ট্রের Star Wars উদ্যোগ কোন ক্ষেত্রের সঙ্গে সম্পর্কিত?",options:["মহাকাশভিত্তিক ক্ষেপণাস্ত্র প্রতিরক্ষা","সমুদ্র প্রতিরক্ষা","সাইবার নিরাপত্তা","পারমাণবিক বিদ্যুৎ উৎপাদন"],correct:0},
+{question:"48. ৩১ আগস্ট ২০২৬ কোন দুটি দেশের মধ্যে Achilles Shield স্বাক্ষরিত হয়?",options:["যুক্তরাষ্ট্র ও ইউক্রেন","গ্রিস ও ইসরায়েল","সৌদি আরব ও পাকিস্তান","ভারত ও ফ্রান্স"],correct:1},
 {question:"49. Achilles Shield মূলত কী ধরনের চুক্তি?",options:["নৌবাহিনীর যৌথ মহড়া","পারমাণবিক জ্বালানি সরবরাহ","আকাশ প্রতিরক্ষা ব্যবস্থা","সাইবার নিরাপত্তা"],correct:2},
 {question:"50. যুক্তরাষ্ট্রের ২৫০তম বার্ষিকী উপলক্ষে মার্কিন মুদ্রায় প্রথম জীবিত কোন প্রেসিডেন্টের ছবি স্থান পায়?",options:["জো বাইডেন","বারাক ওবামা","বিল ক্লিনটন","ডোনাল্ড ট্রাম্প"],correct:3},
 {question:"51. মক্কা প্রতিরক্ষা জোটের সদর দপ্তর কোথায়?",options:["রিয়াদ, সৌদি আরব","ইস্তাম্বুল, তুরস্ক","ইসলামাবাদ, পাকিস্তান","দোহা, কাতার"],correct:0},
 {question:"52. নরওয়ের বর্তমান রাজা কে?",options:["পঞ্চম হাকন","পঞ্চম হ্যারল্ড","পঞ্চম ওলাভ","দ্বিতীয় ইনগ্রিড"],correct:1},
-{question:" 53. রাশিয়া ও উত্তর কোরিয়ার মধ্যে প্রথম সড়ক সেতু উদ্বোধন করা হয় কবে?",options:["১ সেপ্টেম্বর ২০২৬","৩ সেপ্টেম্বর ২০২৬","৭ সেপ্টেম্বর ২০২৬","৫ সেপ্টেম্বর ২০২৬"],correct:2},
+{question:"53. রাশিয়া ও উত্তর কোরিয়ার মধ্যে প্রথম সড়ক সেতু উদ্বোধন করা হয় কবে?",options:["১ সেপ্টেম্বর ২০২৬","৩ সেপ্টেম্বর ২০২৬","৭ সেপ্টেম্বর ২০২৬","৫ সেপ্টেম্বর ২০২৬"],correct:2},
 {question:"54. বর্তমানে দেশে সরকারি বিশ্ববিদ্যালয় কতটি?",options:["৫৯টি","৬০টি","৬৩টি","৬১টি"],correct:3},
 {question:"55. দেশের ৬১তম সরকারি বিশ্ববিদ্যালয় কোনটি?",options:["শরীয়তপুর কৃষি বিশ্ববিদ্যালয়","বগুড়া বিশ্ববিদ্যালয়","ঠাকুরগাঁও বিশ্ববিদ্যালয়","নারায়ণগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়"],correct:0},
 {question:"56. বর্তমানে দেশে বেসরকারি বিশ্ববিদ্যালয় কতটি?",options:["১১৪টি","১১৭টি","১১৫টি","১১৬টি"],correct:1},
-{question:" 57. ইন্দোনেশিয়ার প্রথম বিমানবাহী রণতরীর নাম কী?",options:["Karel Doorman","HMS Argus","KRI Sriwijaya","JS Izumo"],correct:2},
-{question:" 58. UNGA-এর ৮০তম অধিবেশনে পৃথিবীর নতুন মানচিত্র অনুমোদিত হয় কবে?",options:["২ সেপ্টেম্বর ২০২৬","৩ সেপ্টেম্বর ২০২৬","৫ সেপ্টেম্বর ২০২৬","৪ সেপ্টেম্বর ২০২৬"],correct:3},
-{question:" 59. UNGA-এর অনুমোদিত নতুন মানচিত্রটির নাম কী?",options:["Equal Earth","Mercator projection","Imago Mundi","Robinson projection"],correct:0},
+{question:"57. ইন্দোনেশিয়ার প্রথম বিমানবাহী রণতরীর নাম কী?",options:["Karel Doorman","HMS Argus","KRI Sriwijaya","JS Izumo"],correct:2},
+{question:"58. UNGA-এর ৮০তম অধিবেশনে পৃথিবীর নতুন মানচিত্র অনুমোদিত হয় কবে?",options:["২ সেপ্টেম্বর ২০২৬","৩ সেপ্টেম্বর ২০২৬","৫ সেপ্টেম্বর ২০২৬","৪ সেপ্টেম্বর ২০২৬"],correct:3},
+{question:"59. UNGA-এর অনুমোদিত নতুন মানচিত্রটির নাম কী?",options:["Equal Earth","Mercator projection","Imago Mundi","Robinson projection"],correct:0},
 {question:"60. জাতিসংঘের নতুন মানচিত্র গ্রহণে কোন দেশ Correct the Map প্রস্তাবটি উত্থাপন করে?",options:["বাংলাদেশ","টোগো","দক্ষিণ আফ্রিকা","নাইজেরিয়া"],correct:1},
-{question:" 61. J-10C কোন দেশের তৈরি যুদ্ধবিমান?",options:["রাশিয়া","ফ্রান্স","চীন","যুক্তরাষ্ট্র"],correct:2},
-{question:" 62. 6G Coalition কোন দেশের নেতৃত্বে গঠিত হয়?",options:["চীন","জাপান","দক্ষিণ কোরিয়া","যুক্তরাষ্ট্র"],correct:3},
+{question:"61. J-10C কোন দেশের তৈরি যুদ্ধবিমান?",options:["রাশিয়া","ফ্রান্স","চীন","যুক্তরাষ্ট্র"],correct:2},
+{question:"62. 6G Coalition কোন দেশের নেতৃত্বে গঠিত হয়?",options:["চীন","জাপান","দক্ষিণ কোরিয়া","যুক্তরাষ্ট্র"],correct:3},
 {question:"63. ১৮ সেপ্টেম্বর ২০২৬ যুক্তরাষ্ট্র ইরানের ওপর অর্থনৈতিক নিষেধাজ্ঞার মেয়াদ কত সাল পর্যন্ত বৃদ্ধি করে?",options:["২০৩১","২০২৮","২০৩০","২০৩২"],correct:0},
 {question:"64. বর্তমানে একনেকের বিকল্প সভাপতি কে?",options:["পরিকল্পনামন্ত্রী","স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায়মন্ত্রী","অর্থমন্ত্রী","পররাষ্ট্রমন্ত্রী"],correct:1},
-{question:" 65. জাতিসংঘে বাংলাদেশের বর্তমান ও তৃতীয় নারী স্থায়ী প্রতিনিধি কে?",options:["রাবাব ফাতিমা","ইসমত জাহান","আইরিন জুবাইদা খান","জোবাইদা রহমান"],correct:2},
-{question:" 66. জাতীয় সংসদে স্পেশাল রেসপন্স ব্যাটালিয়ন (SRB) বিল, ২০২৬ পাস হয় কবে?",options:["১৭ আগস্ট ২০২৬","৩ সেপ্টেম্বর ২০২৬","১৬ সেপ্টেম্বর ২০২৬","১০ সেপ্টেম্বর ২০২৬"],correct:3},
-{question:" 67. SRB গঠনের মাধ্যমে কোন বাহিনী বিলুপ্ত করা হয়?",options:["RAB","APBn","BGB","PGR"],correct:0},
-{question:" 68. SRB বাংলাদেশ পুলিশের আওতাধীন কোন ধরনের ইউনিট?",options:["স্বায়ত্তশাসিত","বিশেষায়িত","সংবিধিবদ্ধ","স্থায়ী"],correct:1},
-{question:" 69. MRT Line-5 (দক্ষিণ)-এর দৈর্ঘ্য কত?",options:["১৫.৫ কিমি","১৯.৬ কিমি","১৭.২ কিমি","২২.০ কিমি"],correct:2},
+{question:"65. জাতিসংঘে বাংলাদেশের বর্তমান ও তৃতীয় নারী স্থায়ী প্রতিনিধি কে?",options:["রাবাব ফাতিমা","ইসমত জাহান","আইরিন জুবাইদা খান","জোবাইদা রহমান"],correct:2},
+{question:"66. জাতীয় সংসদে স্পেশাল রেসপন্স ব্যাটালিয়ন (SRB) বিল, ২০২৬ পাস হয় কবে?",options:["১৭ আগস্ট ২০২৬","৩ সেপ্টেম্বর ২০২৬","১৬ সেপ্টেম্বর ২০২৬","১০ সেপ্টেম্বর ২০২৬"],correct:3},
+{question:"67. SRB গঠনের মাধ্যমে কোন বাহিনী বিলুপ্ত করা হয়?",options:["RAB","APBn","BGB","PGR"],correct:0},
+{question:"68. SRB বাংলাদেশ পুলিশের আওতাধীন কোন ধরনের ইউনিট?",options:["স্বায়ত্তশাসিত","বিশেষায়িত","সংবিধিবদ্ধ","স্থায়ী"],correct:1},
+{question:"69. MRT Line-5 (দক্ষিণ)-এর দৈর্ঘ্য কত?",options:["১৫.৫ কিমি","১৯.৬ কিমি","১৭.২ কিমি","২২.০ কিমি"],correct:2},
 {question:"70. MRT Line-5 (দক্ষিণ)-এর স্টেশন কতটি?",options:["১০টি","১২টি","২১টি","১৫টি"],correct:3},
 {question:"71. বাংলাদেশের প্রথম ও দ্বিতীয় LNG টার্মিনাল কোথায় স্থাপিত হয়?",options:["মহেশখালী, কক্সবাজার","পায়রা, পটুয়াখালী","মোংলা, বাগেরহাট","কর্ণফুলী, চট্টগ্রাম"],correct:0},
 {question:"72. দেশের ১১৭তম বেসরকারি বিশ্ববিদ্যালয় কোনটি?",options:["সিটি ইউনিভার্সিটি","ইম্পেরিয়াল ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি","ইউনিভার্সিটি অব গ্লোবাল ভিলেজ","প্রাইম ইউনিভার্সিটি"],correct:1},
@@ -1200,9 +1183,9 @@
 {question:"93. কর্ণফুলী টানেলের দৈর্ঘ্য কত?",options:["৪.১২ কিলোমিটার","৩.৩২ কিলোমিটার","২.৮০ কিলোমিটার","৫.১০ কিলোমিটার"],correct:1},
 {question:"94. বাংলাদেশের ক্রিকেটে সর্বোচ্চ টেস্ট উইকেটশিকারি কে?",options:["মাশরাফি বিন মুর্তজা","মোহাম্মদ রফিক","সাকিব আল হাসান","তাইজুল ইসলাম"],correct:2},
 {question:"95. প্রাথমিক বিদ্যালয়ভিত্তিক বিশ্বের বৃহত্তম ক্রীড়া উৎসব কোন দেশে আয়োজন করা হয়?",options:["ভারত","চীন","জাপান","বাংলাদেশ"],correct:3},
-{question:" 96. AI-নকশায় বিশ্বের প্রথম ভ্যাকসিন তৈরির উদ্যোগ কোন দেশের গবেষকেরা নিয়েছেন বলে উল্লেখ করা হয়েছে?",options:["যুক্তরাজ্য","যুক্তরাষ্ট্র","চীন","জাপান"],correct:0},
+{question:"96. AI-নকশায় বিশ্বের প্রথম ভ্যাকসিন তৈরির উদ্যোগ কোন দেশের গবেষকেরা নিয়েছেন বলে উল্লেখ করা হয়েছে?",options:["যুক্তরাজ্য","যুক্তরাষ্ট্র","চীন","জাপান"],correct:0},
 {question:"97. সম্প্রতি গভীর সমুদ্র অনুসন্ধানের জন্য ‘ডিপ-সি ড্রোন’ তৈরির পরিকল্পনা করেছে কোন দেশ?",options:["জাপান","চীন","যুক্তরাষ্ট্র","নরওয়ে"],correct:1},
-{question:" 98. ইরানের তৈরি শাহেদ-১৩৬ ড্রোনের রুশ সংস্করণের নাম কী?",options:["Orlan-10","Lancet-3","Geran-2","KUB-BLA"],correct:2},
+{question:"98. ইরানের তৈরি শাহেদ-১৩৬ ড্রোনের রুশ সংস্করণের নাম কী?",options:["Orlan-10","Lancet-3","Geran-2","KUB-BLA"],correct:2},
 {question:"99. ChatGPT কোন প্রতিষ্ঠান তৈরি করেছে?",options:["Google DeepMind","Anthropic","Microsoft","OpenAI"],correct:3},
 {question:"100. বিশ্বের প্রথম AI নিয়ন্ত্রক সংস্থা কোথায় প্রতিষ্ঠিত হয় বলে উল্লেখ করা হয়েছে?",options:["চীন","যুক্তরাষ্ট্র","যুক্তরাজ্য","জাপান"],correct:0},
 {question:"101. মোবাইল ফোনের জনক হিসেবে কাকে অভিহিত করা হয়?",options:["স্টিভ জবস","মার্টিন কুপার","মার্ক জাকারবার্গ","বিল গেটস"],correct:1},
@@ -1210,23 +1193,23 @@
 {question:"103. ২০২৬ সালের জুনে TOP500 তালিকায় বিশ্বের দ্রুততম সুপারকম্পিউটার কোনটি?",options:["El Capitan","Frontier","Aurora","LineShine"],correct:3},
 {question:"104. ‘বে অব বেঙ্গল কনভারসেশন-২০২৬’ কোথায় অনুষ্ঠিত হওয়ার কথা?",options:["বাংলাদেশে","ভারতে","শ্রীলঙ্কায়","থাইল্যান্ডে"],correct:0},
 {question:"105. ডিএসসিসির নতুন নাগরিক প্ল্যাটফর্মের নাম কী?",options:["নাগরিক সেবা","তথ্য নিশ্চিত নয়","স্মার্ট ঢাকা","আমার নগর"],correct:-1},
-{question:"106.  জাতিসংঘের বর্তমান মহাসচিব কে?",options:["বান কি মুন","কফি আনান","আন্তোনিও গুতেরেস","আন্তোনিও কস্তা"],correct:2},
+{question:"106. জাতিসংঘের বর্তমান মহাসচিব কে?",options:["বান কি মুন","কফি আনান","আন্তোনিও গুতেরেস","আন্তোনিও কস্তা"],correct:2},
 {question:"107. বিশ্ব স্বাস্থ্য সংস্থার (WHO) বর্তমান মহাপরিচালক কে?",options:["মার্গারেট চ্যান","জিম ইয়ং কিম","টেড টার্নার","ড. তেদ্রোস আধানম গেব্রেইয়েসাস"],correct:3},
 {question:"108. বিশ্ব পরিবেশ দিবস কবে পালিত হয়?",options:["২২ এপ্রিল","৫ জুন","১৬ সেপ্টেম্বর","২১ মার্চ"],correct:1},
 {question:"109. SAARC-এর সদর দপ্তর কোথায় অবস্থিত?",options:["ঢাকা, বাংলাদেশ","কাঠমান্ডু, নেপাল","নয়াদিল্লি, ভারত","কলম্বো, শ্রীলঙ্কা"],correct:1},
-{question:"110.জনসংখ্যার ভিত্তিতে বিশ্বের সবচেয়ে বড় গণতান্ত্রিক দেশ কোনটি?",options:["যুক্তরাষ্ট্র","ইন্দোনেশিয়া","ভারত","ব্রাজিল"],correct:2},
+{question:"110. জনসংখ্যার ভিত্তিতে বিশ্বের সবচেয়ে বড় গণতান্ত্রিক দেশ কোনটি?",options:["যুক্তরাষ্ট্র","ইন্দোনেশিয়া","ভারত","ব্রাজিল"],correct:2},
 {question:"111. COP30 জলবায়ু সম্মেলন কোথায় অনুষ্ঠিত হয়েছিল?",options:["বেলেম, ব্রাজিল","আনতালিয়া, তুরস্ক","বাকু, আজারবাইজান","প্যারিস, ফ্রান্স"],correct:0},
-{question:"112.  COP31 জলবায়ু সম্মেলন কোথায় ও কবে অনুষ্ঠিত হয়?",options:["ব্রাসিলিয়া, ব্রাজিল — ৯–২০ নভেম্বর ২০২৬","আনতালিয়া, তুরস্ক — ৯–২০ নভেম্বর ২০২৬","কায়রো, মিসর — ১–১২ ডিসেম্বর ২০২৬","সিডনি, অস্ট্রেলিয়া — ৯–২০ নভেম্বর ২০২৬"],correct:1},
-{question:"113.বা ংলাদেশ জলবায়ু পরিবর্তনের ঝুঁকিতে বিশ্বের কোন অবস্থানে রয়েছে বলে সাধারণভাবে উল্লেখ করা হয়?",options:["শীর্ষ ৫০-এর মধ্যে","শীর্ষ ২০-এর মধ্যে","শীর্ষ ১০-এর মধ্যে","শীর্ষ ৫-এর মধ্যে"],correct:2},
+{question:"112. COP31 জলবায়ু সম্মেলন কোথায় ও কবে অনুষ্ঠিত হয়?",options:["ব্রাসিলিয়া, ব্রাজিল — ৯–২০ নভেম্বর ২০২৬","আনতালিয়া, তুরস্ক — ৯–২০ নভেম্বর ২০২৬","কায়রো, মিসর — ১–১২ ডিসেম্বর ২০২৬","সিডনি, অস্ট্রেলিয়া — ৯–২০ নভেম্বর ২০২৬"],correct:1},
+{question:"113. বাংলাদেশ জলবায়ু পরিবর্তনের ঝুঁকিতে বিশ্বের কোন অবস্থানে রয়েছে বলে সাধারণভাবে উল্লেখ করা হয়?",options:["শীর্ষ ৫০-এর মধ্যে","শীর্ষ ২০-এর মধ্যে","শীর্ষ ১০-এর মধ্যে","শীর্ষ ৫-এর মধ্যে"],correct:2},
 {question:"114. সুন্দরবন UNESCO বিশ্ব ঐতিহ্যবাহী স্থান হিসেবে স্বীকৃতি পায় কত সালে?",options:["১৯৮৭ সালে","১৯৯২ সালে","২০০১ সালে","১৯৯৭ সালে"],correct:3},
 {question:"115. বাংলাদেশে সবচেয়ে বেশি ক্ষতিকর প্রাকৃতিক দুর্যোগগুলোর মধ্যে কোন দুটি উল্লেখযোগ্য?",options:["ঘূর্ণিঝড় ও বন্যা","ভূমিকম্প ও তুষারপাত","আগ্নেয়গিরি ও সুনামি","খরা ও তুষারঝড়"],correct:0},
-{question:"116.GCF এর সদরদপ্তর কোন দেশে?", options: ["কেনিয়া", "দক্ষিণ কোরিয়া", "জাপান", "সুইজারল্যান্ড"], correct: 1 },
-{question:"117.২০২৬ সালের AFC Awards-এ বাংলাদেশ ফুটবল ফেডারেশন (BFF) কয়টি পুরস্কার জিতেছে?", options: ["১টি", "২টি", "৩টি", "৪টি"], correct: 1},
-{question:"118.বাংলাদেশের দ্বিতীয় বৃহত্তম রপ্তানি খাত কোনটি?", options: ["চামড়া ও চামড়াজাত পণ্য", "পাট ও পাটজাত পণ্য", "ঔষধশিল্প", "হিমায়িত খাদ্য"], correct: 0},
+{question:"116. GCF এর সদরদপ্তর কোন দেশে?", options: ["কেনিয়া", "দক্ষিণ কোরিয়া", "জাপান", "সুইজারল্যান্ড"], correct: 1 },
+{question:"117. ২০২৬ সালের AFC Awards-এ বাংলাদেশ ফুটবল ফেডারেশন (BFF) কয়টি পুরস্কার জিতেছে?", options: ["১টি", "২টি", "৩টি", "৪টি"], correct: 1},
+{question:"118. বাংলাদেশের দ্বিতীয় বৃহত্তম রপ্তানি খাত কোনটি?", options: ["চামড়া ও চামড়াজাত পণ্য", "পাট ও পাটজাত পণ্য", "ঔষধশিল্প", "হিমায়িত খাদ্য"], correct: 0},
 {question:"119. 'পাঁচ চোখ' (Five Eyes) গোয়েন্দা জোটের সদস্য দেশ কয়টি ও কী কী?", options: ["৪টি (যুক্তরাষ্ট্র, যুক্তরাজ্য, কানাডা ও অস্ট্রেলিয়া)", "৬টি (যুক্তরাষ্ট্র, যুক্তরাজ্য, কানাডা, অস্ট্রেলিয়া, নিউজিল্যান্ড ও জাপান)", "৫টি (যুক্তরাষ্ট্র, যুক্তরাজ্য, কানাডা, অস্ট্রেলিয়া ও নিউজিল্যান্ড)", "৫টি (যুক্তরাষ্ট্র, যুক্তরাজ্য, ফ্রান্স, জার্মানি ও ইতালি)"], correct: 2},
-{question:"120. গ্লোবাল ফায়ারপাওয়ার ইনডেক্স ২০২৬' অনুযায়ী সামরিক শক্তিতে শীর্ষ দেশ কোনটি?", options: ["যুক্তরাষ্ট্র", "রাশিয়া", "চীন", "ভারত"], correct: 0},
+{question:"120. গ্লোবাল ফায়ারপাওয়ার ইনডেক্স ২০২৬ অনুযায়ী সামরিক শক্তিতে শীর্ষ দেশ কোনটি?", options: ["যুক্তরাষ্ট্র", "রাশিয়া", "চীন", "ভারত"], correct: 0},
 {question:"121. খালাশপীর কয়লাক্ষেত্র কোন জেলায় অবস্থিত?", options: ["সুনামগঞ্জ", "দিনাজপুর", "রংপুর", "জয়পুরহাট"], correct: 2 },
-{question:"122."তেভাগা আন্দোলনের নেত্রী কে ছিলেন?", options: ["তারামন বিবি", "ইলা মিত্র", "প্রীতিলতা ওয়াদ্দেদার", "কল্পনা দত্ত"], correct: 1 },
+{question:"122. তেভাগা আন্দোলনের নেত্রী কে ছিলেন?", options: ["তারামন বিবি", "ইলা মিত্র", "প্রীতিলতা ওয়াদ্দেদার", "কল্পনা দত্ত"], correct: 1 },
 {question:"123. জাতিসংঘের নিরাপত্তা পরিষদের স্থায়ী সদস্য নয় কোন দেশটি?",options:["চীন","ফ্রান্স","জাপান","রাশিয়া"],correct:2},
 {question:"124. আন্তর্জাতিক বিচার আদালত (ICJ)-এর সদর দপ্তর কোথায় অবস্থিত?",options:["জেনেভা","দ্য হেগ","ভিয়েনা","নিউইয়র্ক"],correct:1},
 {question:"125. সার্ক (SAARC)-এর সদর দপ্তর কোথায় অবস্থিত?",options:["ঢাকা","নয়াদিল্লি","কাঠমান্ডু","ইসলামাবাদ"],correct:2},
@@ -1411,7 +1394,7 @@
     let currentIndex = 0;
     let userSelections = new Array(questionsDatabase.length).fill(null);
     let flaggedQuestions = new Array(questionsDatabase.length).fill(false);
-    let timeLeft = 100 * 100; // 100 minutes
+    let timeLeft = 100 * 60;
     let timerInterval = null;
     let isExamFinished = false;
 
@@ -1427,7 +1410,7 @@
     function startQuiz() {
       const inputVal = document.getElementById('user-name').value.trim();
       if (!inputVal) {
-          alert("Please write your name !");
+        alert("Please write your name !");
         return;
       }
       userName = inputVal;
@@ -1492,10 +1475,9 @@
       document.getElementById('answered-counter').innerText = `${answeredCount}/${questionsDatabase.length}`;
     }
 
-    function updateSubjectTabs(index) {
-      document.getElementById('tab-bn').classList.toggle('active', index < 25);
-      document.getElementById('tab-en').classList.toggle('active', index >= 25 && index < 50);
-      document.getElementById('tab-gk').classList.toggle('active', index >= 50);
+    function updateSubjectTabs() {
+      const gkTab = document.getElementById('tab-gk');
+      if (gkTab) gkTab.classList.add('active');
     }
 
     function jumpToSection(startIdx) {
@@ -1582,7 +1564,7 @@
       const answered = userSelections.filter(v => v !== null).length;
       const remaining = questionsDatabase.length - answered;
       document.getElementById('modal-summary-text').innerHTML = 
-        ` <strong style="color:#67e8f9">${answered}টি</strong> প্রশ্নের উত্তর দিয়েছ এবং <strong style="color:#fbbf24">${remaining}টি</strong> প্রশ্ন বাকি রেখেছ।`;
+        `<strong style="color:#67e8f9">${answered}টি</strong> প্রশ্নের উত্তর দিয়েছ এবং <strong style="color:#fbbf24">${remaining}টি</strong> প্রশ্ন বাকি রেখেছ।`;
       document.getElementById('submit-modal').classList.add('open');
     }
 
@@ -1590,7 +1572,7 @@
       document.getElementById('submit-modal').classList.remove('open');
     }
 
-    function finalizeExam(autoSubmitted = false) {
+    function finalizeExam() {
       if (isExamFinished) return;
       isExamFinished = true;
       clearInterval(timerInterval);
@@ -1634,8 +1616,8 @@
         item.className = `rev-card ${status}`;
         item.dataset.status = status;
 
-        const userText = isAnswered ? q.options[selected] : ' (স্কিপড)';
-        const rightText = q.options[q.correct];
+        const userText = isAnswered ? q.options[selected] : '(স্কিপড)';
+        const rightText = q.correct >= 0 && q.options[q.correct] ? q.options[q.correct] : 'উত্তর যাচাই প্রয়োজন';
         const colorCode = isCorrect ? 'var(--success)' : (isWrong ? 'var(--danger)' : 'var(--warning)');
 
         item.innerHTML = `
@@ -1661,7 +1643,6 @@
       document.getElementById('skipped-count').innerText = skipped;
       document.getElementById('accuracy-rate').innerText = `${accuracy}%`;
 
-      // Animate SVG Score Ring
       const circle = document.getElementById('score-ring-circle');
       const circumference = 534;
       const offset = circumference - (totalScore / 300) * circumference;
@@ -1679,7 +1660,6 @@
         badge.innerHTML = `<i class="fa-solid fa-fire"></i> আরও অনুশীলন প্রয়োজন`;
       }
 
-      // Save to Firestore
       db.collection("quiz_results 44").add({
         studentName: userName,
         totalScore: totalScore.toFixed(2),
